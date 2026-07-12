@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Climb Timur Climb — an 8-bit mountain-climbing physics game."
+    />
+    <title>Climb Timur Climb</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="game-card" aria-label="Climb Timur Climb game">
+        <header class="marquee">
+          <span class="marquee-goat" aria-hidden="true">♑</span>
+          <div>
+            <p class="eyebrow">A KOSOVO MOUNTAIN ADVENTURE</p>
+            <h1>CLIMB TIMUR CLIMB</h1>
+          </div>
+          <button id="soundButton" class="icon-button" type="button" aria-label="Toggle sound">
+            SOUND: ON
+          </button>
+        </header>
+
+        <div class="screen-wrap" id="screenWrap">
+          <canvas id="gameCanvas" width="1152" height="648" aria-label="Climb Timur Climb game canvas"></canvas>
+
+          <div class="scanlines" aria-hidden="true"></div>
+
+          <section id="startScreen" class="overlay start-screen" aria-labelledby="startTitle">
+            <div class="title-art" aria-hidden="true">
+              <span class="peak peak-left"></span>
+              <span class="peak peak-main"></span>
+              <span class="pixel-sun"></span>
+            </div>
+            <p class="story-kicker">FROM KOSOVO TO THE CLOUDS</p>
+            <h2 id="startTitle">TIMUR NEVER<br />LOOKS DOWN.</h2>
+            <p class="story-copy">
+              Guide Timur up five wild mountains. Keep your footing, time every jump,
+              swing past impossible ledges—and watch out for goats.
+            </p>
+            <div class="control-grid" aria-label="Game controls">
+              <div class="control-item">
+                <span class="key-group"><kbd>←</kbd><kbd>→</kbd></span>
+                <span><strong>MOVE</strong><small>Build momentum</small></span>
+              </div>
+              <div class="control-item">
+                <kbd>↑</kbd>
+                <span><strong>JUMP</strong><small>Timing is everything</small></span>
+              </div>
+              <div class="control-item">
+                <kbd class="key-space">SPACE</kbd>
+                <span><strong>GRAPPLE</strong><small>Hold / let go</small></span>
+              </div>
+            </div>
+            <button id="startButton" class="pixel-button" type="button">START CLIMBING</button>
+            <p class="microcopy">TIP: JUMP INTO THE GAP · HOLD SPACE · RELEASE WHILE TIMUR IS RISING</p>
+          </section>
+
+          <section id="messageScreen" class="overlay message-screen hidden" aria-live="polite">
+            <p id="messageKicker" class="story-kicker">MOUNTAIN CLEARED</p>
+            <h2 id="messageTitle">NICE CLIMB!</h2>
+            <p id="messageCopy" class="story-copy"></p>
+            <button id="continueButton" class="pixel-button" type="button">NEXT MOUNTAIN</button>
+          </section>
+
+          <button id="pauseButton" class="pause-button hidden" type="button" aria-label="Pause game">II</button>
+
+          <div class="touch-controls" aria-label="Touch controls">
+            <button type="button" data-control="ArrowLeft" aria-label="Move left">←</button>
+            <button type="button" data-control="ArrowRight" aria-label="Move right">→</button>
+            <button type="button" data-control="ArrowUp" aria-label="Jump">↑</button>
+            <button type="button" data-control="Space" class="grapple-touch" aria-label="Grapple">HOOK</button>
+          </div>
+        </div>
+
+        <footer class="cabinet-footer">
+          <p><span class="status-light"></span> SUMMIT SYSTEM v1.0</p>
+          <p>ARROWS TO MOVE · HOLD SPACE TO GRAPPLE · P TO PAUSE</p>
+          <p>MADE FOR MOUNTAIN PEOPLE</p>
+        </footer>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
